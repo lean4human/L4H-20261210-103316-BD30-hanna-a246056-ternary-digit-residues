@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103316-BD30-hanna-a246056-ternary-digit-residues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $j$, let $Q_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k$. Define $a(n)=[x^n]A(x)$ for every nonnegative integer $n$, where\n$$\nA(x)=\\sum_{j=0}^{\\infty}\\frac{x^jQ_j(2x)Q_j(3x)}{(1-2x)^{2j+1}}.\n$$\nProve that every $a(n)$ is an integer. If $n=2m$ for a nonnegative integer $m$ with no digit $2$ in its base-$3$ expansion, prove that $a(n)\\equiv 1\\pmod{3}$. For every other $n$, prove that $a(n)\\equiv 0\\pmod{3}$. The case $m=0$ satisfies the digit condition.",
+          "title": "Hanna’s ternary-digit residue conjecture for OEIS A246056",
+          "value": "The conjecture determines the generating function modulo 3 from the parity of the index and, at even indices, the ternary digits of its half."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $j$，令 $Q_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k$。对每个非负整数 $n$，定义 $a(n)=[x^n]A(x)$，其中\n$$\nA(x)=\\sum_{j=0}^{\\infty}\\frac{x^jQ_j(2x)Q_j(3x)}{(1-2x)^{2j+1}}.\n$$\n证明每个 $a(n)$ 都是整数。若 $n=2m$，其中 $m$ 是三进制展开不含数字 $2$ 的非负整数，则证明 $a(n)\\equiv 1\\pmod{3}$。对其余所有 $n$，证明 $a(n)\\equiv 0\\pmod{3}$。$m=0$ 满足上述数字条件。",
+          "title": "Hanna 的三进制数字同余猜想（OEIS A246056）",
+          "value": "这个猜想由指标的奇偶性以及偶数指标除以二后的三进制数字，确定生成函数模 3 的全部系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, the conjecture beginning “Conjecture: a(n) == 1 (mod 3)”. The entry name specifies the generating function and OFFSET gives the starting index 0.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the conjecture recorded in OEIS A246056. The cited TrureTuring theorem proves coefficient integrality and both residue cases at every index.",
+        "revision": "21e2639236e304d7afb1438734968364bf7b4498",
+        "sha256": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad"
+      },
+      "state": "preparing",
+      "target_digest": "414d58ff9d47f9d3a505dc35636904b3d3bc5f6993472cd57e31a33a097a3373"
+    }
+  }
 }
