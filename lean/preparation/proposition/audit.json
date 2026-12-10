@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 each finite range contains k=0 and each polynomial has constant value one.",
+      "clause": "binomial-polynomials",
+      "conclusion": "Both factors of the NAME generating function appear with the same binomial coefficient square and the same exponent k of X.",
+      "definitions": "The factors evaluate Q at 2X and 3X by multiplying each rational binomial square by the corresponding power of 2 or 3.",
+      "dependencies": "Nat.choose gives the binomial coefficients, C embeds rational constants, and Finset.range implements the inclusive upper bound.",
+      "hypotheses": "The polynomial index is a natural number. The definition uses its finite range and requires no auxiliary hypotheses.",
+      "nonvacuity": "At j=1 the factors are 1+2X and 1+3X, as displayed in the OEIS example.",
+      "quantifiers": "The source polynomial is defined for every natural j. The Lean summand calls this index n and each finite range includes k from zero to n.",
+      "scope_and_credit": "The compact Q notation abbreviates the two factors in the generating function recorded under Paul D. Hanna’s A246056.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j=0 term includes the inverse of 1−2x to the first power and supplies the constant coefficient one.",
+      "clause": "generating-series",
+      "conclusion": "The factor in the denominator uses 2x and exponent 2j+1, as in NAME, and the inverse covers the entire power.",
+      "definitions": "Each summand gives x^j times the two Q factors and the inverse of the positive power of 1−2x.",
+      "dependencies": "Lean uses rational PowerSeries, its multiplication and inverse, and the separately checked binomial factors.",
+      "hypotheses": "The denominator has constant coefficient one and is a unit in the rational formal power series ring.",
+      "nonvacuity": "The generating function is defined because the jth summand has no terms below degree j, so each coefficient receives finitely many contributions.",
+      "quantifiers": "The outer sum starts at zero and includes every natural index, with a coefficientwise finite interpretation in Lean.",
+      "scope_and_credit": "The denominator and polynomial factors are those of Hanna’s A246056 NAME. Its separately archived dual A246423 uses denominator 1−3x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET begins at zero and Lean Nat includes zero, whose value in the OEIS example is one.",
+      "clause": "coefficient-and-domain",
+      "conclusion": "The rational coefficient referred to throughout both residue clauses is exactly coeff n hannaA246056Series.",
+      "definitions": "The expression [x^n]A(x) selects the coefficient of degree n of the series defined immediately below it.",
+      "dependencies": "PowerSeries.coeff extracts that coefficient, and the explicit PowerSeries ℚ definition fixes its codomain.",
+      "hypotheses": "The only restriction on n is that it is nonnegative. The coefficient is taken in the stated formal ring.",
+      "nonvacuity": "The coefficient operation exists at every natural degree because the summand truncation defines an entire formal series.",
+      "quantifiers": "The universal binder covers every natural coefficient index, in agreement with the zero start in OFFSET.",
+      "scope_and_credit": "This is coefficient extraction by index for Hanna’s A246056. The source example and OFFSET corroborate that reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree zero the finite sum contains exactly the summand with index zero and retains its constant term.",
+      "clause": "coefficientwise-truncation",
+      "conclusion": "Terms with j>m cannot contribute at degree m, so the truncation and the frozen generating series give the same coefficients.",
+      "definitions": "The source writes an infinite formal sum. Lean constructs a power series by assigning the degree m coefficient of a finite sum.",
+      "dependencies": "The construction uses PowerSeries.mk, PowerSeries.coeff and Finset.range (m + 1). It invokes no convergence criterion.",
+      "hypotheses": "The x^j factor gives zero below degree j because every other factor is a formal power series with nonnegative exponents.",
+      "nonvacuity": "Each finite coefficient computation includes its largest eligible index. In particular the index-one summand can contribute at degree one.",
+      "quantifiers": "For each fixed coefficient degree m the Lean definition ranges over all summand indices from zero through m.",
+      "scope_and_credit": "This formal-series interpretation makes the NAME generating function precise and agrees with the truncation used in the A246056 source program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the constant term is one, and this integer witness is included in the same universal statement.",
+      "clause": "integrality",
+      "conclusion": "The existential witness proves the rational A246056 coefficient is the image of an integer.",
+      "definitions": "The equality uses the image of z in ℚ and joins both integer congruences to that same z.",
+      "dependencies": "The target uses the standard integer-to-rational coercion. The OEIS FORMULA at line 247 also expresses each coefficient by a finite sum of integers.",
+      "hypotheses": "Integrality is a proof obligation for every index. The finite coefficient definition takes values in ℚ.",
+      "nonvacuity": "The requirement applies in both residue branches and remains an obligation for each index regardless of its ternary digit condition.",
+      "quantifiers": "An integer witness is required for each natural index before either conditional residue assertion is applied.",
+      "scope_and_credit": "The frozen text states the integrality needed to read Hanna’s integer congruences. The upstream TrureTuring claim explicitly includes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness m=0 covers n=0, and the expression also covers m=1, giving n=2.",
+      "clause": "residue-one",
+      "conclusion": "The implication from this support condition concludes congruence of the integer coefficient to one modulo three.",
+      "definitions": "A005836 enumerates naturals whose ternary expansion omits digit 2. Its value A005836(k) is the Lean witness m.",
+      "dependencies": "Nat.digits with radix 3 encodes the source digit test. Integer ModEq notation expresses the congruence modulo 3.",
+      "hypotheses": "The premise requires both doubling of m to n and exclusion of the digit 2 from the base-three list of m.",
+      "nonvacuity": "The coefficient of degree two is 16 in the original example, and m=1 meets the stated digit condition.",
+      "quantifiers": "For each n the support condition asks for existence of a natural m, as the source asks for an index k of the enumerated values.",
+      "scope_and_credit": "This implication matches the first branch of Paul D. Hanna’s COMMENTS conjecture, whose support is written as twice an A005836 value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero lies in the first branch. Index one lies in this branch, as does index four whose half is the forbidden digit 2.",
+      "clause": "residue-zero",
+      "conclusion": "The coefficient is congruent to zero modulo three on the complete complement, exactly the otherwise case.",
+      "definitions": "The Lean premise negates the whole existential support condition, giving the complement of twice the A005836 values.",
+      "dependencies": "The branch uses the same integer witness, Nat.digits test, and integer modulus as the preceding implication.",
+      "hypotheses": "This premise covers odd indices and even indices whose half contains digit 2 in its ternary expansion.",
+      "nonvacuity": "The source example gives coefficients 3 and 681 at indices one and four. Both belong to this branch and have residue zero modulo three.",
+      "quantifiers": "The universal natural index binder also governs this branch, which covers every index outside the quantified support.",
+      "scope_and_credit": "Hanna’s COMMENTS includes the otherwise clause in the same conjecture. Both implications together fix the residue at every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the summation range contains only j=0, both binomial factors are one, and the denominator has constant coefficient one.",
+      "clause": "zero-index",
+      "conclusion": "The first implication gives residue one at n=0. The source example independently displays the corresponding constant coefficient one.",
+      "definitions": "Zero contains no digit 2. Lean Nat.digits at radix three represents zero by the empty list, which satisfies the exclusion condition.",
+      "dependencies": "Nat.digits, natural multiplication and the universally quantified integer coefficient witness determine the zero case.",
+      "hypotheses": "The equality n=2*m holds at n=m=0 and the digit exclusion holds there, so the hypothesis of the residue-one branch applies.",
+      "nonvacuity": "This edge case supplies a witness for the support at the first index in the OEIS definition.",
+      "quantifiers": "The universal index and existential support witness are natural numbers, so choosing both to be zero is allowed.",
+      "scope_and_credit": "The explicit zero sentence makes the starting index clear and is supported by OFFSET 0, the A005836 condition, and the A246056 example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c89f8cecc0b3a23fd206d4b525241b4e49153a49a8ecaa5246eb401f18e3dfb",
+  "repository": "lean4human/L4H-20261210-103316-BD30-hanna-a246056-ternary-digit-residues",
+  "reviewer_operation": "site-review-gd6_UapuG_SLQA-KUZptkqjoMnIBEQ0kgz6Ff48FaQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A246056 NAME matches the two frozen binomial factors and the full generating series. OFFSET, the source integer formula and example, and the coefficientwise truncation account for every natural degree including zero and its integer coefficient witness. The COMMENTS paragraph specifies the complete support and its complement, and both congruences on the same coefficient appear in the Lean proposition. The archived A246423 COMMENTS concerns a distinct modulo-four statement with a different denominator.",
+  "source_digest": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad",
+  "target_id": "proposition"
+}
