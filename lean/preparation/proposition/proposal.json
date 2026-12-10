@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $j$, let $Q_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k$.",
+      "id": "binomial-polynomials",
+      "lean_fragment": "    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 2 ^ k) * X ^ k) *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 3 ^ k) * X ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\sum_{j=0}^{\\infty}\\frac{x^jQ_j(2x)Q_j(3x)}{(1-2x)^{2j+1}}.\n$$",
+      "id": "generating-series",
+      "lean_fragment": "  X ^ n * ((1 - 2 * X : PowerSeries ℚ) ^ (2 * n + 1))⁻¹ *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $a(n)=[x^n]A(x)$ for every nonnegative integer $n$",
+      "id": "coefficient-and-domain",
+      "lean_fragment": "  ∀ n : ℕ, ∃ z : ℤ, coeff n hannaA246056Series = z ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series is interpreted in $\\mathbb{Q}[[x]]$. For each $n$, only $0\\le j\\le n$ can contribute to $[x^n]A(x)$.",
+      "id": "coefficientwise-truncation",
+      "lean_fragment": "noncomputable def hannaA246056Series : PowerSeries ℚ :=\n  mk fun m => coeff m (∑ n ∈ Finset.range (m + 1), hannaA246056Summand n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every $a(n)$ is an integer.",
+      "id": "integrality",
+      "lean_fragment": "  ∀ n : ℕ, ∃ z : ℤ, coeff n hannaA246056Series = z ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n=2m$ for a nonnegative integer $m$ with no digit $2$ in its base-$3$ expansion, prove that $a(n)\\equiv 1\\pmod{3}$.",
+      "id": "residue-one",
+      "lean_fragment": "    ((∃ m : ℕ, n = 2 * m ∧ 2 ∉ Nat.digits 3 m) → z ≡ 1 [ZMOD 3]) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every other $n$, prove that $a(n)\\equiv 0\\pmod{3}$.",
+      "id": "residue-zero",
+      "lean_fragment": "    ((¬ ∃ m : ℕ, n = 2 * m ∧ 2 ∉ Nat.digits 3 m) → z ≡ 0 [ZMOD 3])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The case $m=0$ satisfies the digit condition.",
+      "id": "zero-index",
+      "lean_fragment": "    ((∃ m : ℕ, n = 2 * m ∧ 2 ∉ Nat.digits 3 m) → z ≡ 1 [ZMOD 3]) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21e2639236e304d7afb1438734968364bf7b4498",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the rational series coefficient by coefficient, requires an integer value at every index, and states the two residue implications.",
+      "credit": "Paul D. Hanna is credited with the conjecture recorded in OEIS A246056. The entry author line is dated August 23, 2014. TrureTuring supplies the later Lean result for its full statement.",
+      "motivation": "The congruence determines every coefficient of the A246056 generating function modulo three from the parity of the index and the ternary digits of its half at even indices.",
+      "statement": "For each nonnegative integer $j$, let $Q_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k$. Define $a(n)=[x^n]A(x)$ for every nonnegative integer $n$, where\n$$\nA(x)=\\sum_{j=0}^{\\infty}\\frac{x^jQ_j(2x)Q_j(3x)}{(1-2x)^{2j+1}}.\n$$\nProve that every $a(n)$ is an integer. If $n=2m$ for a nonnegative integer $m$ with no digit $2$ in its base-$3$ expansion, prove that $a(n)\\equiv 1\\pmod{3}$. For every other $n$, prove that $a(n)\\equiv 0\\pmod{3}$. The case $m=0$ satisfies the digit condition.",
+      "title": "Hanna’s ternary-digit residue conjecture for OEIS A246056"
+    },
+    "zh": {
+      "contribution": "形式化目标逐项定义有理数形式幂级数，要求每个系数都有整数见证，并用两个蕴含式陈述模三的余数规律。",
+      "credit": "猜想见 Paul D. Hanna 的 OEIS A246056 条目，AUTHOR 的日期为 2014 年 8 月 23 日。TrureTuring 提供覆盖完整命题的 Lean 证明。",
+      "motivation": "这个同余规律由指标的奇偶性及偶数指标一半的三进制数字，确定 A246056 生成函数的每个系数模三的余数。",
+      "statement": "对每个非负整数 $j$，令 $Q_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k$。对每个非负整数 $n$，定义 $a(n)=[x^n]A(x)$，其中\n$$\nA(x)=\\sum_{j=0}^{\\infty}\\frac{x^jQ_j(2x)Q_j(3x)}{(1-2x)^{2j+1}}.\n$$\n证明每个 $a(n)$ 都是整数。若 $n=2m$，其中 $m$ 是三进制展开不含数字 $2$ 的非负整数，则证明 $a(n)\\equiv 1\\pmod{3}$。对其余所有 $n$，证明 $a(n)\\equiv 0\\pmod{3}$。$m=0$ 满足上述数字条件。",
+      "title": "Hanna 的三进制数字同余猜想（OEIS A246056）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103316-BD30-hanna-a246056-ternary-digit-residues",
+  "review_scope": {
+    "boundary_cases": "Each finite range includes the endpoint. Degree zero gives constant term one and witness m=0. The complementary branch includes n=1 and n=4.",
+    "correspondence": {
+      "conclusion": "Every coefficient equals the rational image of an integer z. The same z is congruent to one on the specified support and to zero at every other index, modulo three.",
+      "correspondence": "The Lean summand uses both finite binomial factors and the stated inverse power. PowerSeries.mk uses summand indices at most the desired degree. The proposition uses an integer witness and the two source implications.",
+      "definitions": "Q denotes the two binomial-square polynomial factors, A is the rational formal series obtained from the NAME expression, and a(n) is its degree n coefficient.",
+      "hypotheses": "Indices are natural numbers and the series is interpreted formally over the rationals. The first residue premise requires n=2m and excludes digit 2 from the ternary expansion of m. The second premise is its full complement.",
+      "reviewer": "site-review-gd6_UapuG_SLQA-KUZptkqjoMnIBEQ0kgz6Ff48FaQM",
+      "scope": "The claim covers the complete A246056 COMMENTS conjecture including degree zero. The dual A246423 has its own generating function and modulo-four conjecture and is recorded with its own source coordinate.",
+      "source_statement": "The A246056 NAME gives the binomial generating function, OFFSET starts at 0, and COMMENTS states residue one on twice A005836 and zero elsewhere. The FORMULA and EXAMPLE corroborate the integer coefficients."
+    },
+    "dependencies": "PowerSeries, finite sums, natural binomial coefficients, natural digit lists, the map from integers to rationals, and integer congruence express the statement. The registered TrureTuring result directly proves it at the pinned revision.",
+    "domains": "Summand, coefficient, and digit-witness indices are natural numbers. The series belongs to PowerSeries ℚ and the congruence refers to the corresponding integer coefficient.",
+    "nonvacuity": "The series defines every coefficient. The first branch occurs at degrees zero and two. The complementary branch occurs at degrees one and four.",
+    "preparer": "site-publication-21e2639236e304d7afb1438734968364bf7b4498",
+    "reviewer": "site-review-gd6_UapuG_SLQA-KUZptkqjoMnIBEQ0kgz6Ff48FaQM",
+    "source_sha256": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad",
+    "target_digest": "414d58ff9d47f9d3a505dc35636904b3d3bc5f6993472cd57e31a33a097a3373"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, the conjecture beginning “Conjecture: a(n) == 1 (mod 3)”. The entry name specifies the generating function and OFFSET gives the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the conjecture recorded in OEIS A246056. The cited TrureTuring theorem proves coefficient integrality and both residue cases at every index.",
+    "revision": "21e2639236e304d7afb1438734968364bf7b4498",
+    "sha256": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad"
+  },
+  "source_digest": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad",
+  "sources": {
+    "README.md": {
+      "sha256": "c6119836314506f1e9f28e53f9c271ad5d093a96214c726efc5125a4a2c30aad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries Finset\n\nnoncomputable def hannaA246056Summand (n : ℕ) : PowerSeries ℚ :=\n  X ^ n * ((1 - 2 * X : PowerSeries ℚ) ^ (2 * n + 1))⁻¹ *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 2 ^ k) * X ^ k) *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 3 ^ k) * X ^ k)\n\nnoncomputable def hannaA246056Series : PowerSeries ℚ :=\n  mk fun m => coeff m (∑ n ∈ Finset.range (m + 1), hannaA246056Summand n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, coeff n hannaA246056Series = z ∧\n    ((∃ m : ℕ, n = 2 * m ∧ 2 ∉ Nat.digits 3 m) → z ≡ 1 [ZMOD 3]) ∧\n    ((¬ ∃ m : ℕ, n = 2 * m ∧ 2 ∉ Nat.digits 3 m) → z ≡ 0 [ZMOD 3])\n",
+    "state": "preparing",
+    "target_digest": "414d58ff9d47f9d3a505dc35636904b3d3bc5f6993472cd57e31a33a097a3373"
+  },
+  "target_id": "proposition"
+}
